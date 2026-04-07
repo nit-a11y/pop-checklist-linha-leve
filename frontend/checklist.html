@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Realizar Checklist</title>
+  <link rel="icon" type="image/x-icon" href="assets/faviconpop.ico">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  
+  <header class="main-header">
+    <div class="header-content">
+      <div class="logo">
+        <h1>Checklist Digital</h1>
+        <span id="userDisplay"></span>
+      </div>
+      <nav style="display: flex; gap: 10px; align-items: center;">
+        <a href="index.html" class="nav-link">Cancelar</a>
+        <button onclick="Auth.logout()" class="btn-logout" title="Sair do sistema">
+           🚪 Sair
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <form id="checklist-form" enctype="multipart/form-data">
+      
+      <!-- Cabeçalho do Equipamento -->
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <div class="card-body">
+          <h2 id="equip-name" style="color: var(--primary-color);">Carregando...</h2>
+          <div class="grid grid-cols-1" style="margin-top: 1rem;">
+            <div class="input-group">
+              <label>Patrimônio *</label>
+              <input type="text" name="patrimonio" class="form-control" required placeholder="Digite o número de patrimônio">
+            </div>
+            <!-- Responsável é preenchido automaticamente -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Itens Dinâmicos -->
+      <div id="checklist-items" class="grid" style="gap: 1rem;">
+        <!-- Itens injetados via JS -->
+      </div>
+
+      <div style="margin-top: 2rem;">
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 1.1rem;">
+          Finalizar e Enviar Checklist
+        </button>
+      </div>
+
+    </form>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script src="js/pages/checklist.js"></script>
+</body>
+</html>

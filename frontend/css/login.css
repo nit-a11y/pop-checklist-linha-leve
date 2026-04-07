@@ -1,0 +1,216 @@
+/* Variáveis da Nordeste Locações */
+:root {
+    --primary-color: #d70b0b;
+    --primary-dark: #b00909;
+    --text-color: #fff;
+    --dark-bg-start: #1a1a1a;
+    --dark-bg-end: #000000;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* Gradiente escuro neutro para destacar o vermelho */
+    background: radial-gradient(circle at center, var(--dark-bg-start) 0%, var(--dark-bg-end) 100%);
+    color: var(--text-color);
+}
+
+/* ===== SCENE (CENÁRIO 3D) ===== */
+.scene {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    perspective: 1000px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ===== LAYERS (CAMADAS FLUTUANTES) ===== */
+.layer {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Elementos flutuantes (ícones/cards) */
+.floating-item {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    padding: 0; 
+    overflow: hidden; 
+    animation: float-y 8s ease-in-out infinite;
+    transition: transform 0.1s linear;
+}
+
+.floating-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.8;
+    transition: transform 0.5s ease;
+}
+
+.floating-item:hover img {
+    transform: scale(1.1);
+    opacity: 1;
+}
+
+/* ===== POSICIONAMENTO E TAMANHOS ===== */
+
+/* Camada 1: Fundo Distante */
+.item-1 { width: 160px; height: 120px; top: -35%; left: -40%; animation-delay: 0s; opacity: 0.4; }
+.item-2 { width: 150px; height: 150px; bottom: -30%; right: -35%; animation-delay: 2s; opacity: 0.4; }
+.item-3 { width: 140px; height: 100px; top: -40%; right: -10%; animation-delay: 4s; opacity: 0.4; }
+
+/* Camada 2: Médio Fundo */
+.item-4 { width: 200px; height: 140px; top: 10%; left: -45%; animation-delay: 1s; }
+.item-5 { width: 180px; height: 180px; bottom: -40%; left: -20%; animation-delay: 3s; }
+.item-6 { width: 210px; height: 150px; top: -30%; right: -40%; animation-delay: 1.5s; }
+
+/* Camada 3: Médio Frente */
+.item-7 { width: 240px; height: 160px; top: -15%; left: -38%; animation-delay: 0.5s; z-index: 2; }
+.item-8 { width: 220px; height: 220px; bottom: -25%; right: -42%; animation-delay: 2.5s; z-index: 2; }
+.item-9 { width: 190px; height: 190px; bottom: 15%; left: -48%; animation-delay: 4.5s; z-index: 2; }
+
+/* Camada 4: Frente Extrema */
+.item-10 { width: 280px; height: 180px; top: 25%; right: -48%; animation-delay: 1.2s; z-index: 3; }
+.item-11 { width: 300px; height: 200px; bottom: -42%; left: 15%; animation-delay: 3.2s; z-index: 3; }
+.item-12 { width: 180px; height: 180px; top: -42%; left: 25%; animation-delay: 2.2s; z-index: 3; }
+
+
+/* ===== LOGIN CARD (CENTRAL) ===== */
+.login-card {
+    position: relative;
+    z-index: 100;
+    width: 100%;
+    max-width: 400px;
+    padding: 3rem 2.5rem;
+    background: rgba(20, 20, 20, 0.6); /* Fundo escuro translúcido */
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 35px 70px rgba(0, 0, 0, 0.8);
+    text-align: center;
+    transform-style: preserve-3d;
+    animation: card-entry 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.logo-area {
+    margin-bottom: 2rem;
+}
+
+.logo-area h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: 1px;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    color: #fff;
+}
+
+.logo-area span {
+    color: var(--primary-color);
+}
+
+.subtitle {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 2rem;
+    font-weight: 300;
+}
+
+/* Formulário */
+.input-group {
+    position: relative;
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 14px 16px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    color: #fff;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+.input-group input:focus {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 15px rgba(215, 11, 11, 0.4);
+}
+
+.btn-login {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    background: var(--primary-color);
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 1rem;
+    box-shadow: 0 6px 20px rgba(215, 11, 11, 0.3);
+}
+
+.btn-login:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(215, 11, 11, 0.5);
+}
+
+/* Animações */
+@keyframes float-y {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+@keyframes card-entry {
+    from { opacity: 0; transform: translateY(30px) scale(0.9); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-10px); }
+  50% { transform: translateX(10px); }
+  75% { transform: translateX(-10px); }
+  100% { transform: translateX(0); }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .item-1, .item-2, .item-3, .item-10, .item-11, .item-12 { display: none; }
+    .login-card { width: 90%; padding: 2rem; }
+}

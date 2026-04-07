@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestão - Nordeste Locações</title>
+  <link rel="icon" type="image/x-icon" href="assets/faviconpop.ico">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    /* Modal de Detalhes do Checklist */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .modal-overlay.active {
+      display: flex;
+    }
+    
+    .modal-content {
+      background: white;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 800px;
+      max-height: 90vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    
+    .modal-header {
+      padding: 1rem 1.5rem;
+      background: #d70b0b;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .modal-header h2 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+    
+    .modal-close {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 0;
+      line-height: 1;
+    }
+    
+    .modal-body {
+      padding: 1.5rem;
+      overflow-y: auto;
+      flex: 1;
+    }
+    
+    .modal-footer {
+      padding: 1rem 1.5rem;
+      border-top: 1px solid #eee;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+    
+    /* Estilos específicos do Admin */
+    .tab-menu {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      border-bottom: 2px solid var(--gray-light);
+      padding-bottom: 1rem;
+      overflow-x: auto;
+    }
+    
+    .tab-btn {
+      padding: 0.5rem 1.5rem;
+      border: none;
+      background: #eee;
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-weight: 600;
+      color: #666;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background: var(--primary-color);
+      color: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .tab-btn:hover:not(.active) {
+      background: #e5e7eb;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Tabelas */
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .admin-table th, .admin-table td {
+      padding: 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--gray-light);
+    }
+
+    .admin-table th {
+      background-color: #f9fafb;
+      font-weight: 700;
+      color: var(--text-color);
+    }
+
+    .admin-table tr:hover {
+      background-color: #fef2f2;
+    }
+
+    /* Itens de CRUD */
+    .crud-item {
+      background: var(--white);
+      padding: 1rem;
+      border: 1px solid var(--gray-light);
+      border-radius: var(--radius);
+      margin-bottom: 0.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tpl-item-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .input-search {
+      padding: 0.5rem;
+      border: 1px solid var(--gray-medium);
+      border-radius: var(--radius);
+      min-width: 200px;
+    }
+    
+    .filters-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+      background: white;
+      padding: 1rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    /* Cards de Manutenção */
+    .maintenance-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .maintenance-card {
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border: 1px solid #e5e7eb;
+    }
+
+    .maint-header {
+      padding: 1rem;
+      background: #f9fafb;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .maint-body {
+      padding: 1rem;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .maint-status {
+      padding: 1rem;
+      text-align: center;
+      font-weight: bold;
+      color: white;
+    }
+
+    .history-item {
+      border-left: 2px solid var(--gray-medium);
+      padding-left: 10px;
+      margin-bottom: 15px;
+      position: relative;
+    }
+    
+    .history-item::before {
+      content: '';
+      width: 10px;
+      height: 10px;
+      background: var(--gray-medium);
+      border-radius: 50%;
+      position: absolute;
+      left: -6px;
+      top: 5px;
+    }
+  </style>
+</head>
+<body>
+  
+  <header class="main-header">
+    <div class="header-content">
+      <div class="logo">
+        <h1 id="pageTitle">Administração</h1>
+        <span id="userRoleDisplay">Gerenciamento Completo</span>
+      </div>
+      <nav style="display: flex; gap: 10px; align-items: center;">
+        <a href="index.html" class="nav-link">🏠 Ir para Home</a>
+        <button onclick="Auth.logout()" class="btn-logout" title="Sair do sistema">
+           🚪 Sair
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    
+    <!-- MENU DE ABAS (Apenas Admin vê todas) -->
+    <div class="tab-menu" id="adminTabs">
+      <button class="tab-btn active" data-tab="tab-checklists">📋 Checklists</button>
+      <button class="tab-btn" data-tab="tab-maintenance" id="btnTabMaintenance">🛢️ Histórico de Óleo</button>
+      <button class="tab-btn" data-tab="tab-templates" id="btnTabTemplates">🧩 Templates</button>
+      <button class="tab-btn" data-tab="tab-equipments" id="btnTabEquipments">🚜 Equipamentos</button>
+    </div>
+
+    <!-- === ABA CHECKLISTS === -->
+    <section id="tab-checklists">
+      <div class="filters-bar" id="filtersBar">
+        <input type="text" id="filtroPatrimonio" class="input-search" placeholder="Buscar por Patrimônio...">
+        <!-- Filtro Mecânico apenas para Admin -->
+        <input type="text" id="filtroMecanico" class="input-search" placeholder="Buscar por Responsável...">
+        <input type="date" id="filtroData" class="input-search">
+        <button id="btnLimparFiltros" class="btn btn-outline">Limpar Filtros</button>
+      </div>
+
+      <div style="overflow-x: auto;">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th width="80">Foto</th>
+              <th>Patrimônio</th>
+              <th>Equipamento</th>
+              <th>Data</th>
+              <th>Responsável</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="checklistTableBody">
+            <!-- Injetado via JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- === ABA MANUTENÇÃO (NOVO) === -->
+    <section id="tab-maintenance" class="hidden">
+      <div style="margin-bottom: 20px; background: #e0f2fe; color: #0369a1; padding: 15px; border-radius: 8px;">
+        ℹ️ <strong>Controle de Preventiva:</strong> Abaixo estão agrupados os patrimônios que registraram troca de óleo. A recomendação é trocar a cada <strong>3 meses</strong>.
+      </div>
+      
+      <!-- BARRA DE PESQUISA ADICIONADA -->
+      <div class="filters-bar" style="margin-bottom: 20px;">
+         <input type="text" id="filtroManutencao" class="input-search" placeholder="🔍 Localizar Patrimônio ou Equipamento..." style="width: 100%; max-width: 500px;">
+      </div>
+
+      <div id="maintenanceContainer" class="maintenance-grid">
+         <!-- Cards injetados via JS -->
+      </div>
+    </section>
+
+    <!-- === ABA TEMPLATES (ADMIN ONLY) === -->
+    <section id="tab-templates" class="hidden">
+      <div class="grid" style="grid-template-columns: 2fr 1fr; gap: 2rem;">
+        
+        <!-- Formulário -->
+        <div class="card">
+          <div class="card-header">
+            <h3>Gerenciar Template</h3>
+          </div>
+          <div class="card-body">
+            <form id="templateForm">
+              <input type="hidden" id="tplId"> <!-- Hidden ID for Edit -->
+              
+              <div class="input-group">
+                <label>Nome do Template</label>
+                <input type="text" id="tplName" class="form-control" required placeholder="Ex: Martelete 5kg">
+              </div>
+              
+              <div class="input-group">
+                <label>Descrição</label>
+                <textarea id="tplDesc" class="form-control" rows="2" placeholder="Descrição breve..."></textarea>
+              </div>
+
+              <hr style="margin: 1.5rem 0; border: 0; border-top: 1px solid #eee;">
+              
+              <label style="display:block; margin-bottom: 0.5rem; font-weight: 600;">Itens de Verificação</label>
+              <div id="tplItemsContainer">
+                <!-- Itens dinâmicos aqui -->
+              </div>
+              
+              <button type="button" id="btnAddItem" class="btn btn-outline" style="width:100%; margin-bottom: 1rem; border-style: dashed;">+ Adicionar Item</button>
+              
+              <div style="display:flex; gap: 10px;">
+                <button type="submit" class="btn btn-primary" style="flex:1;">💾 Salvar Template</button>
+                <button type="button" id="btnCancelTpl" class="btn btn-outline" style="display:none;">Cancelar Edição</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Lista -->
+        <div>
+          <h3>Templates Cadastrados</h3>
+          <div id="templatesList" style="margin-top: 1rem;">
+            <!-- Lista JS -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- === ABA EQUIPAMENTOS (ADMIN ONLY) === -->
+    <section id="tab-equipments" class="hidden">
+       <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 2rem;">
+          
+          <!-- Formulário -->
+          <div class="card">
+            <div class="card-header">
+              <h3>Cadastrar Equipamento</h3>
+            </div>
+            <div class="card-body">
+              <form id="equipForm" enctype="multipart/form-data">
+                <input type="hidden" name="id" id="equipId">
+                
+                <div class="input-group">
+                  <label>Nome do Equipamento</label>
+                  <input type="text" name="name" id="equipName" class="form-control" required>
+                </div>
+
+                <div class="input-group">
+                  <label>Template Padrão</label>
+                  <select name="default_template_id" id="equipTemplateSelect" class="form-control" required>
+                    <option value="">Selecione...</option>
+                  </select>
+                </div>
+
+                <div class="input-group">
+                  <label>Imagem</label>
+                  <input type="file" name="image" id="equipImage" class="form-control" accept="image/*">
+                  <img id="equipPreview" style="width: 100px; height: 100px; object-fit: cover; margin-top: 10px; display: none; border-radius: 8px;">
+                </div>
+
+                <div style="display:flex; gap: 10px;">
+                   <button type="submit" class="btn btn-primary" style="flex:1;">💾 Salvar Equipamento</button>
+                   <button type="button" id="btnCancelEquip" class="btn btn-outline" style="display:none;">Cancelar</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Lista -->
+          <div>
+            <h3>Equipamentos Ativos</h3>
+            <div id="equipList" style="margin-top: 1rem;">
+              <!-- Lista JS -->
+            </div>
+          </div>
+
+        </div>
+    </section>
+
+  </main>
+
+  <!-- Modal de Detalhes do Checklist -->
+  <div id="checklistModal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>📋 Detalhes do Checklist</h2>
+        <button class="modal-close" onclick="closeChecklistModal()">&times;</button>
+      </div>
+      <div class="modal-body" id="checklistModalBody">
+        <!-- Conteúdo dinâmico -->
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="printFromModal()">🖨️ Imprimir</button>
+        <button class="btn btn-primary" onclick="closeChecklistModal()">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/pages/admin.js"></script>
+</body>
+</html>

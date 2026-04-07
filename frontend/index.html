@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nordeste Locações - Início</title>
+  <link rel="icon" type="image/x-icon" href="assets/faviconpop.ico">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  
+  <header class="main-header">
+    <div class="header-content">
+      <div class="logo">
+        <h1>Nordeste Locações</h1>
+        <span id="welcomeMsg">Linha Leve - Checklist</span>
+      </div>
+      <nav style="display: flex; gap: 10px; align-items: center;">
+        <!-- Botão específico para Histórico de Óleo acessível a todos -->
+        <a href="admin.html?tab=tab-maintenance" class="nav-link" style="background-color: rgba(255,255,255,0.2);">🛢️ Histórico de Óleo</a>
+        <a href="admin.html" class="nav-link" id="linkPainel">Painel Admin</a>
+        <button onclick="Auth.logout()" class="btn-logout" title="Sair do sistema">
+           🚪 Sair
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div style="margin-bottom: 2rem;">
+      <h2>Iniciar Novo Checklist</h2>
+      <p style="color: var(--gray-medium);">Selecione o equipamento abaixo</p>
+    </div>
+
+    <div id="equipments-list" class="grid grid-cols-3">
+      <!-- Injetado via JS -->
+      <div style="text-align: center; padding: 2rem;">Carregando equipamentos...</div>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2025 Nordeste Locações - Sistemas Internos
+  </footer>
+
+  <script src="js/auth.js"></script>
+  <script src="js/pages/dashboard.js"></script>
+</body>
+</html>
