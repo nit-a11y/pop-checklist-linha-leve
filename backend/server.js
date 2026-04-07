@@ -16,13 +16,13 @@ const FRONTEND_PATH = process.env.FRONTEND_PATH || path.join(__dirname, '../fron
 // Caminho do banco de dados
 let dbPath;
 if (DATA_PATH) {
-    dbPath = path.join(DATA_PATH, 'database.sqlite');
+    dbPath = path.join(DATA_PATH, 'pop.sqlite');
     const dbDir = path.dirname(dbPath);
     if (!fs.existsSync(dbDir)) {
         fs.mkdirSync(dbDir, { recursive: true });
     }
 } else {
-    dbPath = path.resolve(__dirname, 'database/database.sqlite');
+    dbPath = path.resolve(__dirname, 'database_pop/pop.sqlite');
 }
 const db = new sqlite3.Database(dbPath);
 
